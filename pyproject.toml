@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "structguard"
-version = "0.1.0"
+version = "0.1.2"
 description = "Reliable, provider-agnostic structured outputs for production LLM applications."
 readme = "README.md"
 license = { text = "MIT" }
