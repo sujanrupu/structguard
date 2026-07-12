@@ -16,8 +16,12 @@ from .exceptions import (
     UnsupportedProviderError,
 )
 from .report import ValidationReport
+from importlib.metadata import version, PackageNotFoundError
 
-__version__ = "0.1.0"
+try:
+    __version__ = version("structguard")
+except PackageNotFoundError:
+    __version__ = "unknown"
 
 __all__ = [
     "generate",
