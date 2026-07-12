@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "structguard"
+version = "0.1.0"
+description = "Reliable, provider-agnostic structured outputs for production LLM applications."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Sujan Ghosh", email = "rupubally@gmail.com" }
+]
+keywords = ["llm", "structured-output", "json", "pydantic", "openai", "anthropic", "gemini", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.30"]
+gemini = ["google-generativeai>=0.5"]
+groq = ["groq>=0.5"]
+all = ["openai>=1.0", "anthropic>=0.30", "google-generativeai>=0.5", "groq>=0.5"]
+dev = ["pytest>=7.0", "pytest-cov", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/structguard"
+Repository = "https://github.com/yourusername/structguard"
+Issues = "https://github.com/yourusername/structguard/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/structguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
